@@ -21,6 +21,21 @@ app.get('/health', (req, res) => {
   res.json({ status: 'OK', timestamp: new Date().toISOString() });
 });
 
+app.get('/', (req, res) => {
+  res.json({
+    message: 'Task Management Node.js Services',
+    version: '1.0.0',
+    status: 'running',
+    endpoints: {
+      health: 'GET /health',
+      notifications: 'POST /api/notifications/send',
+      analytics: 'GET /api/analytics/team/:teamId',
+      systemAnalytics: 'GET /api/analytics/system',
+      export: 'POST /api/export/tasks'
+    }
+  });
+});
+
 // Routes
 app.use('/api/notifications', authenticateJWT, notificationRoutes);
 app.use('/api/analytics', authenticateJWT, analyticsRoutes);
@@ -37,5 +52,6 @@ app.use((err, req, res, next) => {
 
 const PORT = process.env.PORT || 3001;
 app.listen(PORT, () => {
-  logger.info(`Node.js service running on port ${PORT}`);
+  console.log(`Node.js service running on port ${PORT}`);
+  console.log(`Health check: http://localhost:${PORT}/health`);
 });
